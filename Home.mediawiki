@@ -1,0 +1,76 @@
+= Text Formatting for this page =
+https://www.mediawiki.org/wiki/Help:Formatting/de
+
+= Navigating inside the plots =
+This tool supports interactive work inside the plots.
+
+The following is supported
+* Zoom in/out (x,y) using the mouse wheel
+* Moving the trace using the right mouse button while shifting the trace
+* Zoom in region: draw an rectangle of interest from top-left to bottom-right
+* Zomm out to default region: draw an rectangle from bottom-right to top-left
+
+= Diode Model =
+The Diode Model Editor implements diodes as the extended Berkeley spice model,
+described in the PSpice Reference Guide.
+
+== Diode Parameters ==
+* AF   flicker noise exponent                         [-]     1.0         (not yet used - no noise model)
+* BV   reverse breakdown knee voltage                 [volt]  (infinite)  (no breakdown)
+* CJO  zero-bias p-n capacitance                      [farad] 0.0         (no parasitic capacitance)
+* EG   semicconductor bandgap voltage                 [eV]    1.11        (a silicon diode)
+* FC   forward-bias depletion capacitance coefficient [-]     0.5
+* IBVL low-level reverse breakdown knee current       [amp]   0.0         (no lower breakdown region)
+* IBV  reverse breakdown knee current                 [amp]   1E-10
+* IKF  high-injection knee current                    [amp]   (infinite)
+* IS   saturation current                             [amp]   1E-14
+* ISR  recombination current parameter                [amp]   0.0
+* KF   flicker noise coefficient                      [-]     0.0         (not yet used - no noise model)
+* M    p-n grading coefficient                        [-]     0.5
+* N    emission coefficient                           [-]     1.0         (a perfect diode)
+* NBV  reverse breakdown ideality factor              [-]     1.0
+* NBVL low-level reverse breakdown ideality factor    [-]     1.0
+* NR   emission coefficient for ISR                   [-]     2.0
+* RS   parasitic resistance                           [ohm]   0.0         (always apply an RS!)
+* TBV1 bv temperature coefficient (linear)            [1/K]   0.0
+* TBV2 bv temperature coefficient (quadratic)         [1/K^2] 0.0
+* TIKF ikf temperature coefficient (linear)           [1/K]   0.0
+* TRS1 rs temperature coefficient (linear)            [1/K]   0.0
+* TRS2 rs temperature coefficient (quadratic)         [1/K^2] 0.0
+* TT   transit time                                   [sec]   0.0
+* VJ   p-n potential                                  [volt]  1.0
+* XTI  IS temperature exponent                        [-]     3.0
+
+== Modeling a Diode ==
+The DC model for a diode is given by
+* the forward voltage region
+** area - size of diode
+** IS - saturation current
+** N - emission coefficient 
+** T - Temperature
+** IKF - high-injection knee current
+** ISR - recombination current
+** NR - emission coefficient for ISR
+** VJ - p-n potential
+** M - p-n grading coefficient
+
+* the reverse voltage breakdown region
+** BV - breakdown knee voltage
+** IBV - the current at BV
+** NBV - reverse breakdown ideality factor
+** IBVL, NBVL - as IBV, NBV; but for lower region of abs(voltage)
+
+
+Initialize all fields using the 'Reset' button, and download the diodes datasheet. After that:
+=== Modeling IF vs VF (forward current) ===
+
+==== Find first value for RS ====
+Find the current for ~ 1.2 .. 2 times the diodes standard 'forward voltage' and adjust RS parameter to fit the forward current for this voltage.
+Always compare with curves at 27 deg Celsius or very close to them. You may refine the model later.
+
+
+
+
+
+
+
