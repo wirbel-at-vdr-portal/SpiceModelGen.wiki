@@ -206,6 +206,28 @@ But, increasing the CJO to 12pF gives a slightly better picture over the whole r
 
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/capacitance2.jpg]]
 
+=== Modeling the diodes temperature dependency ===
+Only very few diodes are modeled with temperature dependence.
+Therefore there is only limited comparison with existing models possible for this tool.
+==== Known Limitations ====
+* The extended Berkeley diode model implemented in spice does not properly model the temperature behaviour of Schottky diodes. The usual solution is to build a subcircuit instead for Schottky diodes, which adds a bit more flexibility.
+* Only a few materials are implemented.
+** silicon
+** germanium
+** gallium arsenide
+** 2H silicon carbide
+** 4H silicon carbide
+** 6H silicon carbide
+** 3C silicon carbide
+* Schottky is implemented w/o Eg(T) dependence, to support all what is avail in spice.
+==== Parameters for the temperature model ====
+* T - diode temperature
+* Tnom - always 27 degree Celsius here.
+* XTI - IS and ISR temperature exponent
+* TIKF - IKF temperature coefficient (slope)
+* TRS1, TRS2 - RS temperature coefficient (linear and quadratic)
+* TBV1, TBV2 - BV temperature coefficient (linear and quadratic)
+
 
 
 
