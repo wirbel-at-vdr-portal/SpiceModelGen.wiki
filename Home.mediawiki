@@ -76,6 +76,9 @@ The DC model for a diode is given by
 Initialize all fields using the 'Reset' button, and download the diodes datasheet. After that:
 === Modeling IF vs VF (forward current) ===
 
+=== Plot a ReferenceTrace If = f(VF) === 
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/reftrace.jpg]]
+
 ==== Find first value for RS ====
 Find the current for ~ 1.2 .. 2 times the diodes standard 'forward voltage' and adjust RS parameter to fit the forward current for this voltage.
 Always compare with curves at 27 deg Celsius or very close to them. You may refine the model later.
