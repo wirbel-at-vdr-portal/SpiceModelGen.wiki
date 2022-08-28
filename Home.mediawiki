@@ -160,7 +160,11 @@ So we enter as reference trace
 * 0.0,0.0
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/bkdn1.jpg]]
 
-As we didnt model thee breakdown yet, the lime curve is flat at zero.
+The datasheeet tells us, that we have 5mA at 6.8volts.
+* BV = 6.8
+* IBV = 5e-3
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/bkdn2.jpg]]
+
 
 
 
