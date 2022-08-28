@@ -176,6 +176,17 @@ If we want to tune the lower abs(-VF) region, we have also IBVL and NBVL. Not ne
 
 
 === Modeling the parasitic diode capacitance (visible in reverse voltage) ===
+Every diode incorporates also a parasitic capacitance, if used in revers direction. Just because as it is now conductor-isolator-conductor, and this the most basic description of an capacitor.
+
+There is some initial value at zero volts across the pins, and with more negative voltage, the depletion region gets larger, so the isolation distance gets bigger and the capactance goes down.
+
+The initial value in our case is CJO (as a rule of thumb.. 'C' - junction - zero volts).
+
+For this, we need a diode where the datasheet tells us the capacitance vs VR plot. We use the BAT54 here.
+
+
+
+
 
 
 
