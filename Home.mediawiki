@@ -1,6 +1,18 @@
 = Text Formatting for this page =
 https://www.mediawiki.org/wiki/Help:Formatting/de
 
+= Entering Units =
+The following Unit Prefixes are supported:
+* T or t (tera = 10^12)
+* G or g (giga = 10^9)
+* MEG or meg (mega = 10^6)
+* K or k (kilo = 10^3)
+* M or m (milli = 10^–3)
+* U, u or µ (micro = 10^–6)
+* N or n (nano = 10^–9)
+* P or p (pico = 10^–12)
+* F or f (femto = 10^–15)
+
 = Navigating inside the plots =
 This tool supports interactive work inside the plots.
 
