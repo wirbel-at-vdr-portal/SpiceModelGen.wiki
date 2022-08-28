@@ -166,5 +166,18 @@ The datasheeet tells us, that we have 5mA at 6.8volts.
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/bkdn2.jpg]]
 
 
+Our breakdown region already looks good, but a bit steep.
+
+We need a bit of series resistance (RS) and to increase NBV.
+
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/bkdn3.jpg]]
+
+If we want to tune the lower abs(-VF) region, we have also IBVL and NBVL. Not needed in this example.
+
+
+=== Modeling the parasitic diode capacitance (visible in reverse voltage) ===
+
+
+
 
 
