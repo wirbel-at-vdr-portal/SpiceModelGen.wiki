@@ -75,15 +75,34 @@ The DC model for a diode is given by
 
 Initialize all fields using the 'Reset' button, and download the diodes datasheet. After that:
 === Modeling IF vs VF (forward current) ===
+For this wiki, we try to model an 1N4001, as the most basic diode to be around.
 
-=== Plot a ReferenceTrace If = f(VF) === 
+==== Plot a ReferenceTrace If = f(VF) ====
+From the datasheet, we read the following VF/IF points and enter them into the input field
+'VF vs IF reference (VF,IF)'. Always compare with curves at 27 deg Celsius or very close to them. Floating point number have a dot as separator, line by line voltage and current separated using a comma.
+* -10,0
+* 0.72,1e-2
+* 0.8,3e-2
+* 0.84,0.1
+* 0.96,1
+* 1,1.8
+* 1.01,2
+* 1.2,8.5
+* 1.22,10
+* 1.4,19
+
+The 'Plot' button draws our points in color Aqua.
+
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/reftrace.jpg]]
 
-==== Find first value for RS ====
-Find the current for ~ 1.2 .. 2 times the diodes standard 'forward voltage' and adjust RS parameter to fit the forward current for this voltage.
-Always compare with curves at 27 deg Celsius or very close to them. You may refine the model later.
+==== Find initial value for RS ====
+We now start to enter values greater than zero for RS.
+As a starting point, we use the last point of the reference trace: RS = 1.4V / 19A = 0.073 [ohms].
 
-
+From that point, we modify RS and replot until the current fits at the highest VF.
+It looks like we found a reasonable value at 0.025 ohms.
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/initial_RS.jpg]]
+We may refine the model later.
 
 
 
