@@ -124,9 +124,43 @@ We come up with
 
 If we dont need to model the capacitance or breakdown region, we're done.
  
-[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/forward_current_complete.jpg]]   
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/forward_current_complete.jpg]]
 
 
+=== Modeling the breakdown region (reverse current) ===
+Many datasheet don't teell too much about the breakdown region of a diode, therefore for most diodes this region is not modelled as well.
+
+The main params for breakdown region are
+* BV - reverse breakdown knee voltage. May be assumed as
+** 10%..20% higher value as max breakdown voltage in datasheet for fast and ultrafast rectifiers
+** 10%..20% Schottkys
+** might be several times higher as given in datasheets for lower voltage standard rectifiers, if the rectifiers are downgraded from higher voltages in a series by a manufacturer
+* IBV - the current at the breakdown voltage
+** might be assumed as a starting point to be 10x than the maximum specified leakage current IR
+** IZK for Zener diodes
+** IBR for TVS
+* ISR - recombination current parameter
+** works similar as IS for the foward region
+** may be assumed to be IR (rectifier,Zener) or ID for TVS
+** or, 10% to 20% of maximum leakage current as per datasheet
+
+
+Let's model an Zener diode BZX84C 6V8, again we take a few points from the datasheet.
+We know that
+* IR = 2µA for VR=4V
+* Izt = 1mA for 6.3V+(7.2-6.3)V/2 = 6.75V
+* Izt = 5mA for 6.4V+(7.2-6.4)V/2 = 6.8V
+* Izt = 20mA for 6.4V+(7.4-6.4)V/2 = 6.9V
+
+So we enter as reference trace
+* -6.9,-20e-3
+* -6.8,-5e-3
+* -6.75,-1e-3
+* -4,-2e-6
+* 0.0,0.0
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/bkdn1.jpg]]
+
+As we didnt model thee breakdown yet, the lime curve is flat at zero.
 
 
 
