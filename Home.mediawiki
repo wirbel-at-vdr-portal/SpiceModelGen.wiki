@@ -20,7 +20,7 @@ The following is supported
 * Zoom in/out (x,y) using the mouse wheel
 * Moving the trace using the right mouse button while shifting the trace
 * Zoom in region: draw an rectangle of interest from top-left to bottom-right
-* Zomm out to default region: draw an rectangle from bottom-right to top-left
+* Zoom out to default region: draw an rectangle from bottom-right to top-left
 
 = Diode Model =
 The Diode Model Editor implements diodes as the extended Berkeley spice model,
