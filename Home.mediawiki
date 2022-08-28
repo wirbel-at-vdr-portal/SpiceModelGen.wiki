@@ -107,6 +107,24 @@ We may refine the model later.
 
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/initial_RS.jpg]]
 
+==== Finishing the forward current region ====
+Our model still needs some fine tuning, as the forward knee voltage and the current slope does not really fit.
+
+We need to introduce two more parameters:
+* IS - the saturation current; try 1e-9 down to 1e-15
+* N - emission coefficient; somewhere around 1
+
+While touching IS and N, we also have to refine the RS value, probably to lower values.
+After that the forward region is completed.
+
+We come up with
+* RS=0.019
+* IS=0.8e-12
+* N=1.31
+
+If we dont need to model the capacitance or breakdown region, we're done.
+ 
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/forward_current_complete.jpg]]   
 
 
 
