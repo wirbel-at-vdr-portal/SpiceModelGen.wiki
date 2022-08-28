@@ -97,12 +97,16 @@ The 'Plot' button draws our points in color Aqua.
 
 ==== Find initial value for RS ====
 We now start to enter values greater than zero for RS.
+
 As a starting point, we use the last point of the reference trace: RS = 1.4V / 19A = 0.073 [ohms].
 
-From that point, we modify RS and replot until the current fits at the highest VF.
+From that point, we modify RS and replot until the current fits at the highest VF. The modelled curve is shown in Lime.
+
 It looks like we found a reasonable value at 0.025 ohms.
-[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/initial_RS.jpg]]
 We may refine the model later.
+
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/initial_RS.jpg]]
+
 
 
 
