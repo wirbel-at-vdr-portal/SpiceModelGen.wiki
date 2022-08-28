@@ -212,5 +212,22 @@ But, increasing the CJO to 12pF gives a slightly better picture over the whole r
 
 
 
+== Verifying models ==
+It is usually a good idea, to double check the results in a spice tool. This helps to find bugs in either tools, spice and this tool.
+
+This side-by-side comparision shows the ModelGen on the left side, and the same results in LTspice.
+Both show the same device, the BAT54. It also shows that this device could be improved, by adding breakdown und better fitting the capacity.
+
+For IF/VF a pulsed voltage source is used, the capacity plot is done using the capometer.
+
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/ModelCheck.png]]
+
+
+
+
+
+
+
+
 
 
