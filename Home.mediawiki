@@ -183,6 +183,28 @@ There is some initial value at zero volts across the pins, and with more negativ
 The initial value in our case is CJO (as a rule of thumb.. 'C' - junction - zero volts).
 
 For this, we need a diode where the datasheet tells us the capacitance vs VR plot. We use the BAT54 here.
+For zero volts, the datasheet mention abouts 10.5pF and it goes down to about 2.5pF at 30V.
+
+We enter again a reference curve, this time into the input field 'Cap vs VF reference  (VF,cap)';
+
+This is, what I read from the datasheet (VF,cap)
+* 0,10.5e-12
+* -2,7.3e-12
+* -5,4.8e-12
+* -10,3.9e-12
+* -20,2.9e-12
+* -30,2.5e-12
+
+The first parameter is easy:
+* CJO = 10.5e-12
+
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/capacitance1.jpg]]
+
+So, already the first try was almost perfect.
+
+But, increasing the CJO to 12pF gives a slightly better picture over the whole range.
+
+[[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/capacitance2.jpg]]
 
 
 
