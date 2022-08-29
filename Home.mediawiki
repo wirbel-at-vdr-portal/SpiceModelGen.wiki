@@ -38,7 +38,7 @@ described in the PSpice Reference Guide.
 * IS   saturation current                             [amp]   1E-14
 * ISR  recombination current parameter                [amp]   0.0
 * KF   flicker noise coefficient                      [-]     0.0         (not yet used - no noise model)
-* M    p-n grading coefficient                        [-]     0.5
+* M    p-n grading coefficient                        [-]     0.5         (try 0.25 .. 0.45)
 * N    emission coefficient                           [-]     1.0         (a perfect diode)
 * NBV  reverse breakdown ideality factor              [-]     1.0
 * NBVL low-level reverse breakdown ideality factor    [-]     1.0
@@ -205,6 +205,8 @@ So, already the first try was almost perfect.
 But, increasing the CJO to 12pF gives a slightly better picture over the whole range.
 
 [[https://github.com/wirbel-at-vdr-portal/SpiceModelGen/blob/main/wiki/capacitance2.jpg]]
+
+Please note, that there is a second parameter '''M''', the p-n grading coefficient, which modifies the capacitance slope. Useful range might be 0.25V for breakdown at low voltages and 0.45 for several hundreds of volts breakdown.
 
 === Modeling the diodes temperature dependency ===
 Only very few diodes are modeled with temperature dependence.
