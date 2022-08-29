@@ -27,23 +27,25 @@ The Diode Model Editor implements diodes as the extended Berkeley spice model,
 described in the PSpice Reference Guide.
 
 == Diode Parameters ==
+(Symbol Description Unit Default Comment)
+
 * AF   flicker noise exponent                         [-]     1.0         (not yet used - no noise model)
 * BV   reverse breakdown knee voltage                 [volt]  (infinite)  (no breakdown)
-* CJO  zero-bias p-n capacitance                      [farad] 0.0         (no parasitic capacitance)
-* EG   semicconductor bandgap voltage                 [eV]    1.11        (a silicon diode)
+* CJO  zero-bias p-n capacitance                      [farad] 0.0         (capacitance at VR=VF=0)
+* EG   semicconductor bandgap voltage                 [eV]    1.11        (material: silicon, only for temperature)
 * FC   forward-bias depletion capacitance coefficient [-]     0.5
 * IBVL low-level reverse breakdown knee current       [amp]   0.0         (no lower breakdown region)
-* IBV  reverse breakdown knee current                 [amp]   1E-10
+* IBV  reverse breakdown knee current                 [amp]   1E-10       (Id at BV)
 * IKF  high-injection knee current                    [amp]   (infinite)
 * IS   saturation current                             [amp]   1E-14
 * ISR  recombination current parameter                [amp]   0.0
 * KF   flicker noise coefficient                      [-]     0.0         (not yet used - no noise model)
 * M    p-n grading coefficient                        [-]     0.5         (try 0.25 .. 0.45)
-* N    emission coefficient                           [-]     1.0         (a perfect diode)
+* N    emission coefficient                           [-]     1.0         (a perfect diode, try 0.6..2)
 * NBV  reverse breakdown ideality factor              [-]     1.0
 * NBVL low-level reverse breakdown ideality factor    [-]     1.0
 * NR   emission coefficient for ISR                   [-]     2.0
-* RS   parasitic resistance                           [ohm]   0.0         (always apply an RS!)
+* RS   parasitic resistance                           [ohm]   0.0         (always apply an RS > 0 !)
 * TBV1 bv temperature coefficient (linear)            [1/K]   0.0
 * TBV2 bv temperature coefficient (quadratic)         [1/K^2] 0.0
 * TIKF ikf temperature coefficient (linear)           [1/K]   0.0
