@@ -245,9 +245,12 @@ Additionally, the energy gap (or bandgap energy) EG(0) in eV of the diodes mater
 ==== IKF(Temp) ====
 The high-injection knee current IKF temperature dependence is given by TIKF (linear).
 
-* IKF (T) = IKF * (1 + TIKF * (T-Tnom))
+* IKF(T) = IKF * (1 + TIKF * (T-Tnom))
 
 ==== Breakdown Voltage BV change ====
+The change of breakdown voltage is modelled with a poly parameter set, TBV1 and TBV2. 
+
+* BV(T) = BV * (1 + TBV1 * (T-Tnom) + TBV2 * (T-Tnom)^2)
 
 
 
