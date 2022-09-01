@@ -211,7 +211,7 @@ But, increasing the CJO to 12pF gives a slightly better picture over the whole r
 Please note, that there is a second parameter '''M''', the p-n grading coefficient, which modifies the capacitance slope. Useful range might be 0.25V for breakdown at low voltages and 0.45 for several hundreds of volts breakdown.
 
 === Modeling the diodes temperature dependency ===
-Only very few diodes are modeled with temperature dependence.
+Only very few diodes are modeled with temperature dependence. If you dont need it, skip it.
 Therefore there is only limited comparison with existing models possible for this tool.
 ==== Known Limitations ====
 * The extended Berkeley diode model implemented in spice does not properly model the temperature behaviour of Schottky diodes. The usual solution is to build a subcircuit instead for Schottky diodes, which adds a bit more flexibility.
@@ -227,8 +227,6 @@ Therefore there is only limited comparison with existing models possible for thi
 
 Other materials may be used, if the EG(T) params are entered manually.
 
-The currents IS = f(T) and ISR = f(T) are modelled using the XTI parameter.
-
 ==== Parameters for the temperature model ====
 * T - diode temperature
 * Tnom - always 27 degree Celsius here.
@@ -237,7 +235,19 @@ The currents IS = f(T) and ISR = f(T) are modelled using the XTI parameter.
 * TRS1, TRS2 - RS temperature coefficient (linear and quadratic)
 * TBV1, TBV2 - BV temperature coefficient (linear and quadratic)
 
+==== IS(Temp) and ISR(Temp) ====
+The currents IS = f(Temp) and ISR = f(Temp) are modelled using the XTI parameter, after IS and ISR have been defined for standard temperature Tnom.
+Additionally, the energy gap (or bandgap energy) EG(0) in eV of the diodes material and it's temperature coefficients needs to be known to calculate EG(T). For some materials standard values are well known, for others this value needs to be searched. For silicon, a value of EG=1.159eV at 27degreee celsius is calculated.
 
+* IS (T) = IS   * e^(T/Tnom-1)·EG/(N·Vt)  * (T/Tnom)^(XTI/N)
+* ISR (T) = ISR * e^(T/Tnom-1)·EG/(NR·Vt) * (T/Tnom)^(XTI/NR)
+
+==== IKF(Temp) ====
+The high-injection knee current IKF temperature dependence is given by TIKF (linear).
+
+* IKF (T) = IKF * (1 + TIKF * (T-Tnom))
+
+==== Breakdown Voltage BV change ====
 
 
 
