@@ -224,6 +224,11 @@ Therefore there is only limited comparison with existing models possible for thi
 ** 6H silicon carbide
 ** 3C silicon carbide
 * Schottky is implemented w/o Eg(T) dependence, to support all what is avail in spice.
+
+Other materials may be used, if the EG(T) params are entered manually.
+
+The currents IS = f(T) and ISR = f(T) are modelled using the XTI parameter.
+
 ==== Parameters for the temperature model ====
 * T - diode temperature
 * Tnom - always 27 degree Celsius here.
