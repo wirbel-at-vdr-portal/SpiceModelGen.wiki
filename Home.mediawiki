@@ -252,7 +252,10 @@ The change of breakdown voltage is modelled with a poly parameter set, TBV1 and 
 
 * BV(T) = BV * (1 + TBV1 * (T-Tnom) + TBV2 * (T-Tnom)^2)
 
+==== ohmic part RS change ====
+The change of RS is similar to BV modelled. 
 
+* RS(T) = RS * (1 + TRS1 * (T-Tnom) + TRS2 * (T-Tnom)^2)
 
 
 
