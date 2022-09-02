@@ -23,7 +23,7 @@ The following is supported
 * Zoom out to default region: draw an rectangle from bottom-right to top-left
 
 = Models =
-* [[ Diode ]]
+* [[ Diode Model ]]
 * [[ MOSFET Model ]]
 
 = Diode Model =
