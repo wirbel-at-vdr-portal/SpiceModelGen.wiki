@@ -26,7 +26,7 @@ The following is supported
 * [[ Diode Model ]]
 * [[ MOSFET Model ]]
 
-== Verifying models ==
+= Verifying models =
 It is usually a good idea, to double check the results in a spice tool. This helps to find bugs in either tools, spice and this tool.
 
 This side-by-side comparision shows a diode in ModelGen on the left side, and the same results in LTspice.
