@@ -22,6 +22,10 @@ The following is supported
 * Zoom in region: draw an rectangle of interest from top-left to bottom-right
 * Zoom out to default region: draw an rectangle from bottom-right to top-left
 
+= Models =
+* [[ Diode ]]
+* [[ MOSFET Model ]]
+
 = Diode Model =
 The Diode Model Editor implements diodes as the extended Berkeley spice model,
 described in the PSpice Reference Guide.
