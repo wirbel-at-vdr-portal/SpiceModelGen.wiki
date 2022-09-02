@@ -1,0 +1,12 @@
+empty by purpose for now.
+
+
+= MOSFET model =
+This tool creates parameters for the LTspice '''vertical double diffused power MOSFET''' model.
+
+== Model spice syntax ==
+<pre>
+Syntax: Mxxx Nd Ng Ns <model> [L=<len>] [W=<width>]
++ [M=<area>] [m=<value>] [off]
++ [IC=<Vds, Vgs, Vbs>] [temp=<T>]
+</pre>
