@@ -2,6 +2,7 @@
 The Diode Model Editor implements diodes as the extended Berkeley spice model,
 described in the PSpice Reference Guide.
 
+
 == Diode Parameters ==
 (Symbol Description Unit Default Comment)
 
@@ -53,6 +54,7 @@ The DC model for a diode is given by
 
 Initialize all fields using the 'Reset' button, and download the diodes datasheet. After that:
 === Modeling IF vs VF (forward current) ===
+
 For this wiki, we try to model an 1N4001, as the most basic diode to be around.
 
 ==== Plot a ReferenceTrace If = f(VF) ====
